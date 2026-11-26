@@ -1,0 +1,23 @@
+[
+  {
+    "id": "KNG",
+    "name": "King Room",
+    "max_occupancy": 3,
+    "count": 60,
+    "rank": 1
+  },
+  {
+    "id": "QQ",
+    "name": "Queen Double",
+    "max_occupancy": 4,
+    "count": 40,
+    "rank": 2
+  },
+  {
+    "id": "STE",
+    "name": "Junior Suite",
+    "max_occupancy": 4,
+    "count": 20,
+    "rank": 3
+  }
+]

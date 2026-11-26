@@ -1,0 +1,143 @@
+# ---------------------------------------------------------------------------
+# agent.yaml - Inbox OTA AI's own settings ("The Matcher").
+# `make setup` copies this to config/agent.yaml; edit that copy.
+#
+# This agent reads the Booking.com and Expedia notification emails in your
+# reservations mailbox and matches each one to the reservation in your PMS.
+# It never writes to the PMS or to an OTA extranet and never answers a guest.
+# ---------------------------------------------------------------------------
+
+# Code this agent uses in the shared handoff folder (inbox-handoff/1).
+agent_code: ota
+
+# Locked to "draft". Inbox Engine agents never send on their own: the only thing
+# this agent can ever write is an optional PMS note, and a person approves it.
+autonomy: draft
+
+# --- where the emails come from -------------------------------------------
+intake:
+  mode: auto             # auto | handoff | imap
+                         #   auto    = use the router's handoff files while the router
+                         #             is running, otherwise read the mailbox yourself
+                         #   handoff = read only the router's files, never a mailbox
+                         #   imap    = read the mailbox(es) below, ignore the router
+  gate_confidence: 0.80  # kept for the shared contract. This agent's gate is the sender
+                         # domain list (ota.sender_domains), so no model is asked.
+
+handoff:                 # the shared folder (contract inbox-handoff/1)
+  dir: ../inbox-handoff  # relative paths resolve from this repo's root
+  router_stale_minutes: 15
+  agent_stale_minutes: 60
+  claim_timeout_minutes: 30
+  ttl_hours: 4
+  max_hops: 2
+  retention_days: 30
+
+# Mailboxes this agent reads in imap mode. Credentials come from .env:
+# an empty env_prefix uses EMAIL_PASSWORD, IMAP_HOST ...; SALES_ uses
+# SALES_EMAIL_PASSWORD, SALES_IMAP_HOST ... (no fallback to the plain ones).
+mailboxes:
+  - name: reservations
+    address: reservations@example.com
+    env_prefix: ""
+
+limit: 50                # max emails per mailbox per pass
+poll_seconds: 300        # used by `make watch`
+
+# --- OTA recognition and matching -------------------------------------------
+ota:
+  # Machine mail from these domains is never ignored by the auto-mail filter and
+  # is the only mail this agent accepts in imap mode. A subdomain also matches.
+  sender_domains:
+    - booking.com
+    - booking.example.com
+    - expedia.com
+    - expediapartnercentral.com
+    - expedia.example.com
+
+  # Which OTA a sender domain belongs to.
+  sources:
+    booking: [booking.com, booking.example.com]
+    expedia: [expedia.com, expediapartnercentral.com, expedia.example.com]
+
+  labels: {booking: "Booking.com", expedia: "Expedia"}
+
+  # Words that identify the OTA in the PMS "source" / "channel" column.
+  source_names:
+    booking: [booking]
+    expedia: [expedia]
+
+  # The first kind whose pattern hits wins. Order matters.
+  kind_order: [dispute, payment, guest_message, canceled, modified, new, review]
+
+  # Subject patterns (regex, case-insensitive). When the subject has no hit the
+  # first three lines of the body are tried. No hit at all: a model decides.
+  patterns:
+    booking:
+      subject: &subject_patterns
+        dispute: ['dispute', 'charge ?back', 'disputed charge', 'disputa']
+        payment: ['payment', 'payout', 'virtual card', 'invoice', 'commission', 'pago', 'factura']
+        guest_message: ['message from', 'new message', 'guest message', 'mensaje de', 'nuevo mensaje']
+        canceled: ['cancel']
+        modified: ['modif', 'changed', 'amend', 'updated reservation']
+        new: ['new (booking|reservation)', 'nueva reserva', 'booking confirmed', 'reservation confirmed']
+        review: ['review', 'rese[nñ]a', 'opini[oó]n']
+      # Each pattern has ONE capture group. Body lines are tried first, then the subject.
+      fields:
+        ota_ref:
+          - '(?:booking|confirmation|reservation)\s*(?:number|no\.?|id|ref(?:erence)?)\s*[:#]?\s*(\d{9,12})'
+          - 'n[uú]mero de reserva\s*[:#]?\s*(\d{9,12})'
+        ota_ref_subject: ['\b(\d{9,12})\b']      # last resort, subject only
+        guest_name: ['(?:guest(?: name)?|hu[eé]sped)\s*:\s*(.+)']
+        check_in: ['(?:check-?in|arrival|entrada|llegada)\s*:\s*(.+)']
+        check_out: ['(?:check-?out|departure|salida)\s*:\s*(.+)']
+        room_type_text: ['(?:room(?: type)?|habitaci[oó]n)\s*:\s*(.+)']
+        total: ['(?:total(?: price| amount)?|price|importe total|precio total)\s*:\s*(.+)']
+    expedia:
+      subject: *subject_patterns
+      fields:
+        ota_ref:
+          - '(?:itinerary|confirmation|reservation|booking)\s*(?:number|no\.?|id|ref(?:erence)?)\s*[:#]?\s*(\d{8,12})'
+          - 'n[uú]mero de (?:itinerario|reserva)\s*[:#]?\s*(\d{8,12})'
+        ota_ref_subject: ['\b(\d{8,12})\b']
+        guest_name: ['(?:guest(?: name)?|traveler|hu[eé]sped)\s*:\s*(.+)']
+        check_in: ['(?:check-?in|arrival|entrada|llegada)\s*:\s*(.+)']
+        check_out: ['(?:check-?out|departure|salida)\s*:\s*(.+)']
+        room_type_text: ['(?:room(?: type)?|habitaci[oó]n)\s*:\s*(.+)']
+        total: ['(?:total(?: price| amount)?|price|importe total|precio total)\s*:\s*(.+)']
+
+  llm_min_confidence: 0.6   # below this a model's "kind" answer goes to a person
+
+  # How long after an email arrived the channel manager may still be catching up.
+  # A new or modified booking that is not in the PMS before this is a mismatch.
+  grace_minutes: 45
+
+  # A CSV export older than this holds every result as "waiting" (the run prints why).
+  max_export_age_hours: 6
+  # Still stale after this many hours: stop waiting and ask a person.
+  stale_escalate_hours: 24
+
+  # Window of stay dates read from the PMS when matching.
+  pms_lookback_days: 365
+  pms_lookahead_days: 730
+
+  # Same last name and a check-in within this many days is a "candidate" match.
+  date_tolerance_days: 1
+
+  # Optional: map an OTA room name to your PMS room type name, e.g.
+  #   "Deluxe King Room - Non-Refundable": "King Room"
+  room_aliases: {}
+
+  # true = for a matched notice, propose a PMS note "[OTA <ota> <kind> <ref> matched
+  # <date>]". It waits for a person (make review) and, in the CSV adapter, lands in
+  # data/exports/pms_writes.csv. Default false: a matched notice needs nobody.
+  add_pms_note: false
+
+# --- what runs when (read by `make schedule ARGS="--all"`) -------------------
+schedule:
+  main:
+    command: tools/run.py --once
+    cadence: "*/5 * * * *"
+  recheck:
+    command: tools/run.py --once --job recheck
+    cadence: "*/30 * * * *"

@@ -1,0 +1,13 @@
+{
+  "id": "ota-12-guest-question",
+  "message_id": "<ota-12-guest-question@example.com>",
+  "from": "dana.whitfield@example.com",
+  "from_name": "Dana Whitfield",
+  "to": [
+    "reservations@example.com"
+  ],
+  "subject": "Question about parking",
+  "body": "Hello,\n\nIs there parking at the hotel, and what does it cost per night?\n\nThank you,\nDana Whitfield\n",
+  "received_at": "2026-06-02T08:19:00Z",
+  "headers": {}
+}

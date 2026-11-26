@@ -1,0 +1,172 @@
+[
+  {
+    "id": "R-1001",
+    "external_ref": "4567890123",
+    "status": "confirmed",
+    "check_in": "2026-06-12",
+    "check_out": "2026-06-15",
+    "room_type_id": "KNG",
+    "room_type_name": "King Room",
+    "source": "Booking.com",
+    "total": 612.0,
+    "currency": "USD",
+    "guest": {
+      "first_name": "Marcus",
+      "last_name": "Hale",
+      "email": "marcus.hale@example.com"
+    }
+  },
+  {
+    "id": "R-1042",
+    "external_ref": "4567890456",
+    "status": "confirmed",
+    "check_in": "2026-06-20",
+    "check_out": "2026-06-23",
+    "room_type_id": "QQ",
+    "room_type_name": "Queen Double",
+    "source": "Booking.com",
+    "total": 534.0,
+    "currency": "USD",
+    "guest": {
+      "first_name": "Priya",
+      "last_name": "Raman",
+      "email": "priya.raman@example.com"
+    }
+  },
+  {
+    "id": "R-1088",
+    "external_ref": "8801234567",
+    "status": "confirmed",
+    "check_in": "2026-07-03",
+    "check_out": "2026-07-06",
+    "room_type_id": "STE",
+    "room_type_name": "Junior Suite",
+    "source": "Expedia",
+    "total": 960.0,
+    "currency": "USD",
+    "guest": {
+      "first_name": "Elena",
+      "last_name": "Brandt",
+      "email": "elena.brandt@example.com"
+    }
+  },
+  {
+    "id": "R-1090",
+    "external_ref": "8801239999",
+    "status": "confirmed",
+    "check_in": "2026-07-10",
+    "check_out": "2026-07-12",
+    "room_type_id": "KNG",
+    "room_type_name": "King Room",
+    "source": "Expedia",
+    "total": 380.0,
+    "currency": "USD",
+    "guest": {
+      "first_name": "Tomas",
+      "last_name": "Okafor",
+      "email": "tomas.okafor@example.com"
+    }
+  },
+  {
+    "id": "R-1007",
+    "external_ref": "",
+    "status": "confirmed",
+    "check_in": "2026-06-14",
+    "check_out": "2026-06-17",
+    "room_type_id": "KNG",
+    "room_type_name": "King Room",
+    "source": "Booking.com",
+    "total": 705.0,
+    "currency": "USD",
+    "guest": {
+      "first_name": "Liam",
+      "last_name": "Castellanos",
+      "email": "liam.castellanos@example.com"
+    }
+  },
+  {
+    "id": "R-1095",
+    "external_ref": "8801235555",
+    "status": "confirmed",
+    "check_in": "2026-08-14",
+    "check_out": "2026-08-16",
+    "room_type_id": "QQ",
+    "room_type_name": "Queen Double",
+    "source": "Expedia",
+    "total": 410.0,
+    "currency": "USD",
+    "guest": {
+      "first_name": "Hannah",
+      "last_name": "Voss",
+      "email": "hannah.voss@example.com"
+    }
+  },
+  {
+    "id": "R-1055",
+    "external_ref": "4567890321",
+    "status": "confirmed",
+    "check_in": "2026-09-05",
+    "check_out": "2026-09-08",
+    "room_type_id": "KNG",
+    "room_type_name": "King Room",
+    "source": "Booking.com",
+    "total": 690.0,
+    "currency": "USD",
+    "guest": {
+      "first_name": "Noah",
+      "last_name": "Pereira",
+      "email": "noah.pereira@example.com"
+    }
+  },
+  {
+    "id": "R-1061",
+    "external_ref": "4567890654",
+    "status": "cancelled",
+    "check_in": "2026-06-20",
+    "check_out": "2026-06-22",
+    "room_type_id": "QQ",
+    "room_type_name": "Queen Double",
+    "source": "Booking.com",
+    "total": 356.0,
+    "currency": "USD",
+    "guest": {
+      "first_name": "Lucía",
+      "last_name": "Fernández",
+      "email": "lucia.fernandez@example.com"
+    }
+  },
+  {
+    "id": "R-1102",
+    "external_ref": "",
+    "status": "confirmed",
+    "check_in": "2026-06-25",
+    "check_out": "2026-06-27",
+    "room_type_id": "QQ",
+    "room_type_name": "Queen Double",
+    "source": "Direct",
+    "total": 298.0,
+    "currency": "USD",
+    "guest": {
+      "first_name": "Grace",
+      "last_name": "Mbeki",
+      "email": "grace.mbeki@example.com"
+    }
+  },
+  {
+    "id": "R-1103",
+    "external_ref": "",
+    "status": "confirmed",
+    "check_in": "2026-07-18",
+    "check_out": "2026-07-21",
+    "room_type_id": "STE",
+    "room_type_name": "Junior Suite",
+    "source": "Direct",
+    "total": 1180.0,
+    "currency": "USD",
+    "guest": {
+      "first_name": "Oliver",
+      "last_name": "Strand",
+      "email": "oliver.strand@example.com"
+    }
+  }
+]

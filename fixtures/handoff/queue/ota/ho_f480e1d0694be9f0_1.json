@@ -1,0 +1,56 @@
+{
+  "contract": "inbox-handoff/1",
+  "handoff_id": "ho_f480e1d0694be9f0_1",
+  "dedup_key": "f480e1d0694be9f0",
+  "hop": 1,
+  "status": "queued",
+  "created_at": "2026-06-02T08:20:04Z",
+  "updated_at": "2026-06-02T08:20:04Z",
+  "expires_at": "2026-06-02T12:20:04Z",
+  "attempts": 0,
+  "mailbox": {
+    "name": "reservations",
+    "address": "reservations@example.com"
+  },
+  "email": {
+    "message_id_header": "<ota-01-new-exact@booking.example.com>",
+    "thread_id": "<ota-01-new-exact@booking.example.com>",
+    "in_reply_to": "",
+    "references": "",
+    "from_email": "noreply@booking.example.com",
+    "from_name": "Booking.com",
+    "to": [
+      "reservations@example.com"
+    ],
+    "cc": [],
+    "subject": "New booking (4567890123) for The Marlow House",
+    "received_at": "2026-06-02T07:58:00Z",
+    "language": "en",
+    "body_text": "Booking.com\nNew booking\n\nBooking number: 4567890123\nGuest name: Marcus Hale\nCheck-in: 12 Jun 2026\nCheck-out: 15 Jun 2026\nRoom: King Room\nTotal price: USD 612.00\n",
+    "auto_submitted": true,
+    "attachments": []
+  },
+  "route": {
+    "agent": "ota",
+    "intent": "ota_notification",
+    "confidence": 1.0,
+    "needs_person": false,
+    "reasons": [],
+    "decided_by": "rule",
+    "rule": "sender_domain",
+    "secondary_intents": [],
+    "facts": {},
+    "reservation_ref": "",
+    "quote_id": "",
+    "tried_agents": []
+  },
+  "history": [
+    {
+      "at": "2026-06-02T08:20:04Z",
+      "by": "inbox-router-ai",
+      "status": "queued",
+      "note": "rule: ota sender domain -> ota"
+    }
+  ],
+  "result": null
+}

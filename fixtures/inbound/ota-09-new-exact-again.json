@@ -1,0 +1,16 @@
+{
+  "id": "ota-09-new-exact-again",
+  "message_id": "<ota-09-new-exact-again@booking.example.com>",
+  "from": "noreply@booking.example.com",
+  "from_name": "Booking.com",
+  "to": [
+    "reservations@example.com"
+  ],
+  "subject": "New booking (4567890123) for The Marlow House",
+  "body": "Booking.com\nNew booking\n\nBooking number: 4567890123\nGuest name: Marcus Hale\nCheck-in: 12 Jun 2026\nCheck-out: 15 Jun 2026\nRoom: King Room\nTotal price: USD 612.00\n",
+  "received_at": "2026-06-02T08:15:00Z",
+  "headers": {
+    "Auto-Submitted": "auto-generated",
+    "Precedence": "bulk"
+  }
+}

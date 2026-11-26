@@ -1,0 +1,16 @@
+{
+  "id": "ota-04-expedia-dispute",
+  "message_id": "<ota-04-expedia-dispute@expedia.example.com>",
+  "from": "noreply@expedia.example.com",
+  "from_name": "Expedia Partner Central",
+  "to": [
+    "reservations@example.com"
+  ],
+  "subject": "Charge dispute opened for itinerary 8801239999",
+  "body": "Expedia Partner Central\nCharge dispute opened\n\nItinerary number: 8801239999\nGuest: Tomas Okafor\nCheck-in: 2026-07-10\nCheck-out: 2026-07-12\n\nThe traveler has disputed a charge for this stay. Please respond in Partner Central.\n",
+  "received_at": "2026-06-02T08:07:00Z",
+  "headers": {
+    "Auto-Submitted": "auto-generated",
+    "Precedence": "bulk"
+  }
+}

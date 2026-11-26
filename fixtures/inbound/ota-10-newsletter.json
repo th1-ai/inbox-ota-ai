@@ -1,0 +1,15 @@
+{
+  "id": "ota-10-newsletter",
+  "message_id": "<ota-10-newsletter@news.example.com>",
+  "from": "deals@news.example.com",
+  "from_name": "Hospitality Weekly",
+  "to": [
+    "reservations@example.com"
+  ],
+  "subject": "Spring marketing tips for hotels",
+  "body": "Hospitality Weekly\n\nFive ideas to fill your quiet weeks. Read them on our site.\n",
+  "received_at": "2026-06-02T08:16:00Z",
+  "headers": {
+    "List-Unsubscribe": "<mailto:unsubscribe@news.example.com>"
+  }
+}

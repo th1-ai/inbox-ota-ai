@@ -1,0 +1,16 @@
+{
+  "id": "ota-03-expedia-dates-changed",
+  "message_id": "<ota-03-expedia-dates-changed@expedia.example.com>",
+  "from": "noreply@expedia.example.com",
+  "from_name": "Expedia Partner Central",
+  "to": [
+    "reservations@example.com"
+  ],
+  "subject": "Reservation modified - Itinerary 8801234567",
+  "body": "Expedia Partner Central\nReservation modified\n\nItinerary number: 8801234567\nGuest: Elena Brandt\nCheck-in: 2026-07-05\nCheck-out: 2026-07-08\nRoom type: Junior Suite\nTotal: USD 1,020.00\n",
+  "received_at": "2026-06-02T08:05:00Z",
+  "headers": {
+    "Auto-Submitted": "auto-generated",
+    "Precedence": "bulk"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "ota-07-unlabeled-update",
+  "message_id": "<ota-07-unlabeled-update@expedia.example.com>",
+  "from": "noreply@expedia.example.com",
+  "from_name": "Expedia Partner Central",
+  "to": [
+    "reservations@example.com"
+  ],
+  "subject": "An update about one of your reservations",
+  "body": "Expedia Partner Central\nA traveler has moved the stay to later dates.\n\nItinerary number: 8801235555\nGuest: Hannah Voss\nCheck-in: 2026-08-14\nCheck-out: 2026-08-16\nRoom type: Queen Double\nTotal: USD 410.00\n",
+  "received_at": "2026-06-02T08:11:00Z",
+  "headers": {
+    "Auto-Submitted": "auto-generated",
+    "Precedence": "bulk"
+  }
+}

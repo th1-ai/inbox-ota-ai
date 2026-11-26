@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "properties": {
+    "ota_ref": {"type": ["string", "null"], "maxLength": 20},
+    "guest_name": {"type": ["string", "null"], "maxLength": 120},
+    "check_in": {"type": ["string", "null"], "maxLength": 10},
+    "check_out": {"type": ["string", "null"], "maxLength": 10},
+    "room_type_text": {"type": ["string", "null"], "maxLength": 120},
+    "total": {"type": ["number", "null"]},
+    "currency": {"type": ["string", "null"], "maxLength": 3}
+  },
+  "required": ["ota_ref", "guest_name", "check_in", "check_out", "room_type_text", "total", "currency"],
+  "additionalProperties": false
+}

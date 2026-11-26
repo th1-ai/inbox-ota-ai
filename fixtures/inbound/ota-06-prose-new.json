@@ -1,0 +1,16 @@
+{
+  "id": "ota-06-prose-new",
+  "message_id": "<ota-06-prose-new@booking.example.com>",
+  "from": "noreply@booking.example.com",
+  "from_name": "Booking.com",
+  "to": [
+    "reservations@example.com"
+  ],
+  "subject": "New reservation received",
+  "body": "Booking.com\n\nHello,\n\nGood news: a guest has just booked The Marlow House through Booking.com. The confirmation is 4567890777 for Liam Castellanos. He arrives on 14 June 2026 and leaves on 17 June 2026, staying in a King Room. The total is USD 705.00.\n\nBooking.com\n",
+  "received_at": "2026-06-02T08:10:00Z",
+  "headers": {
+    "Auto-Submitted": "auto-generated",
+    "Precedence": "bulk"
+  }
+}

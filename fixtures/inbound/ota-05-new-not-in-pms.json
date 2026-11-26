@@ -1,0 +1,16 @@
+{
+  "id": "ota-05-new-not-in-pms",
+  "message_id": "<ota-05-new-not-in-pms@booking.example.com>",
+  "from": "noreply@booking.example.com",
+  "from_name": "Booking.com",
+  "to": [
+    "reservations@example.com"
+  ],
+  "subject": "New booking (4567890999) for The Marlow House",
+  "body": "Booking.com\nNew booking\n\nBooking number: 4567890999\nGuest name: Sofia Marin\nCheck-in: 1 Aug 2026\nCheck-out: 4 Aug 2026\nRoom: Junior Suite\nTotal price: USD 840.00\n",
+  "received_at": "2026-06-02T08:20:00Z",
+  "headers": {
+    "Auto-Submitted": "auto-generated",
+    "Precedence": "bulk"
+  }
+}

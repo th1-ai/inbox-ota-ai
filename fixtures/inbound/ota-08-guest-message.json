@@ -1,0 +1,16 @@
+{
+  "id": "ota-08-guest-message",
+  "message_id": "<ota-08-guest-message@booking.example.com>",
+  "from": "noreply@booking.example.com",
+  "from_name": "Booking.com",
+  "to": [
+    "reservations@example.com"
+  ],
+  "subject": "Message from Noah Pereira about booking 4567890321",
+  "body": "Booking.com\nNew message from a guest\n\nBooking number: 4567890321\nGuest name: Noah Pereira\n\n\"Hello, we will arrive late on Saturday, around 11 pm. Is that a problem?\"\n",
+  "received_at": "2026-06-02T08:12:00Z",
+  "headers": {
+    "Auto-Submitted": "auto-generated",
+    "Precedence": "bulk"
+  }
+}

@@ -1,0 +1,11 @@
+id,external_ref,status,check_in,check_out,room_type_id,room_type_name,source,total,currency,guest_email,guest_first_name,guest_last_name
+R-1001,4567890123,confirmed,2026-06-12,2026-06-15,KNG,King Room,Booking.com,612.00,USD,marcus.hale@example.com,Marcus,Hale
+R-1042,4567890456,confirmed,2026-06-20,2026-06-23,QQ,Queen Double,Booking.com,534.00,USD,priya.raman@example.com,Priya,Raman
+R-1088,8801234567,confirmed,2026-07-03,2026-07-06,STE,Junior Suite,Expedia,960.00,USD,elena.brandt@example.com,Elena,Brandt
+R-1090,8801239999,confirmed,2026-07-10,2026-07-12,KNG,King Room,Expedia,380.00,USD,tomas.okafor@example.com,Tomas,Okafor
+R-1007,,confirmed,2026-06-14,2026-06-17,KNG,King Room,Booking.com,705.00,USD,liam.castellanos@example.com,Liam,Castellanos
+R-1095,8801235555,confirmed,2026-08-14,2026-08-16,QQ,Queen Double,Expedia,410.00,USD,hannah.voss@example.com,Hannah,Voss
+R-1055,4567890321,confirmed,2026-09-05,2026-09-08,KNG,King Room,Booking.com,690.00,USD,noah.pereira@example.com,Noah,Pereira
+R-1061,4567890654,cancelled,2026-06-20,2026-06-22,QQ,Queen Double,Booking.com,356.00,USD,lucia.fernandez@example.com,Lucía,Fernández
+R-1102,,confirmed,2026-06-25,2026-06-27,QQ,Queen Double,Direct,298.00,USD,grace.mbeki@example.com,Grace,Mbeki
+R-1103,,confirmed,2026-07-18,2026-07-21,STE,Junior Suite,Direct,1180.00,USD,oliver.strand@example.com,Oliver,Strand

@@ -1,0 +1,16 @@
+{
+  "id": "ota-02-cancel-still-live",
+  "message_id": "<ota-02-cancel-still-live@booking.example.com>",
+  "from": "noreply@booking.example.com",
+  "from_name": "Booking.com",
+  "to": [
+    "reservations@example.com"
+  ],
+  "subject": "Cancellation: booking 4567890456",
+  "body": "Booking.com\nReservation canceled\n\nBooking number: 4567890456\nGuest name: Priya Raman\nCheck-in: 20 Jun 2026\nCheck-out: 23 Jun 2026\nRoom: Queen Double\n",
+  "received_at": "2026-06-02T08:02:00Z",
+  "headers": {
+    "Auto-Submitted": "auto-generated",
+    "Precedence": "bulk"
+  }
+}

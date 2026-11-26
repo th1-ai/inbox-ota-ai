@@ -1,0 +1,56 @@
+{
+  "contract": "inbox-handoff/1",
+  "handoff_id": "ho_adbac7f7b0962452_1",
+  "dedup_key": "adbac7f7b0962452",
+  "hop": 1,
+  "status": "queued",
+  "created_at": "2026-06-02T08:20:04Z",
+  "updated_at": "2026-06-02T08:20:04Z",
+  "expires_at": "2026-06-02T12:20:04Z",
+  "attempts": 0,
+  "mailbox": {
+    "name": "reservations",
+    "address": "reservations@example.com"
+  },
+  "email": {
+    "message_id_header": "<ota-03-expedia-dates-changed@expedia.example.com>",
+    "thread_id": "<ota-03-expedia-dates-changed@expedia.example.com>",
+    "in_reply_to": "",
+    "references": "",
+    "from_email": "noreply@expedia.example.com",
+    "from_name": "Expedia Partner Central",
+    "to": [
+      "reservations@example.com"
+    ],
+    "cc": [],
+    "subject": "Reservation modified - Itinerary 8801234567",
+    "received_at": "2026-06-02T08:05:00Z",
+    "language": "en",
+    "body_text": "Expedia Partner Central\nReservation modified\n\nItinerary number: 8801234567\nGuest: Elena Brandt\nCheck-in: 2026-07-05\nCheck-out: 2026-07-08\nRoom type: Junior Suite\nTotal: USD 1,020.00\n",
+    "auto_submitted": true,
+    "attachments": []
+  },
+  "route": {
+    "agent": "ota",
+    "intent": "ota_notification",
+    "confidence": 1.0,
+    "needs_person": false,
+    "reasons": [],
+    "decided_by": "rule",
+    "rule": "sender_domain",
+    "secondary_intents": [],
+    "facts": {},
+    "reservation_ref": "",
+    "quote_id": "",
+    "tried_agents": []
+  },
+  "history": [
+    {
+      "at": "2026-06-02T08:20:04Z",
+      "by": "inbox-router-ai",
+      "status": "queued",
+      "note": "rule: ota sender domain -> ota"
+    }
+  ],
+  "result": null
+}

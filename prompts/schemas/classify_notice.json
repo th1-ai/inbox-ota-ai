@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "kind": {
+      "type": "string",
+      "enum": ["other", "new", "modified", "canceled", "guest_message", "dispute", "payment", "review"]
+    },
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+  },
+  "required": ["kind", "confidence"],
+  "additionalProperties": false
+}
